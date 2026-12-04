@@ -37,11 +37,11 @@ public record HudTheme(int bgTop, int bgBottom, int accent, int accent2, Pattern
     public static final HudTheme REACTOR = new HudTheme(0xFF_1A0714, 0xFF_070208, 0xFF_FF5CB8, 0xFF_B0287A,
             Pattern.SCAN, TabStyle.SIDE);
     public static final HudTheme DATA = new HudTheme(0xFF_03101E, 0xFF_010409, 0xFF_52B8FF, 0xFF_2A74C4, Pattern.SCAN,
-            TabStyle.TOP);
+            TabStyle.SIDE);
     public static final HudTheme LOCK = new HudTheme(0xFF_171003, 0xFF_070401, 0xFF_FFC44D, 0xFF_B07A18,
-            Pattern.CIRCUIT, TabStyle.TOP);
+            Pattern.CIRCUIT, TabStyle.SIDE);
     public static final HudTheme NEON = new HudTheme(0xFF_0E0618, 0xFF_030108, 0xFF_FF4DE1, 0xFF_00E5FF, Pattern.SCAN,
-            TabStyle.TOP);
+            TabStyle.SIDE);
     public static final HudTheme ASTRAL = new HudTheme(0xFF_050818, 0xFF_010208, 0xFF_E8D27A, 0xFF_6A78FF,
             Pattern.STARS, TabStyle.DIAMOND);
     public static final HudTheme DEEP_SPACE = new HudTheme(0xFF_02030A, 0xFF_000002, 0xFF_FFD27A, 0xFF_8CA8FF,
@@ -52,7 +52,7 @@ public record HudTheme(int bgTop, int bgBottom, int accent, int accent2, Pattern
     public static final HudTheme EMBER = new HudTheme(0xFF_1C0A04, 0xFF_080201, 0xFF_FFB347, 0xFF_C4501A,
             Pattern.DOTS, TabStyle.DIAMOND);
     public static final HudTheme VAULT = new HudTheme(0xFF_0B1014, 0xFF_030506, 0xFF_9FB8C8, 0xFF_566B79,
-            Pattern.GRID, TabStyle.TOP);
+            Pattern.GRID, TabStyle.SIDE);
 
     public int line() {
         return GuiDraw.withAlpha(accent, 0x33);
