@@ -134,18 +134,23 @@ public final class SpanRenderer {
                     curY[0] += lineH;
                 }
                 int boundsW = img.boundsW(), boundsH = img.boundsH();
-                if (curY[0] >= clipTop && curY[0] + boundsH <= clipBot) {
+                if (curY[0] < clipBot && curY[0] + boundsH > clipTop) {
+                    g.enableScissor(curX, Math.max(curY[0], clipTop), curX + boundsW,
+                            Math.min(curY[0] + boundsH, clipBot));
                     if (img.rotation() == 0f) {
-                        g.blit(WikiRichTextRenderer.imageResolver.apply(img.texture()),
-                                curX, curY[0], 0, 0, img.w(), img.h(), img.w(), img.h());
+                        WikiRichTextRenderer.imageBlitter.blit(g,
+                                WikiRichTextRenderer.imageResolver.apply(img.texture()),
+                                curX, curY[0], img.w(), img.h());
                     } else {
                         g.pose().pushPose();
                         g.pose().translate(curX + boundsW / 2f, curY[0] + boundsH / 2f, 0f);
                         g.pose().mulPose(com.mojang.math.Axis.ZP.rotationDegrees(img.rotation()));
-                        g.blit(WikiRichTextRenderer.imageResolver.apply(img.texture()),
-                                -img.w() / 2, -img.h() / 2, 0, 0, img.w(), img.h(), img.w(), img.h());
+                        WikiRichTextRenderer.imageBlitter.blit(g,
+                                WikiRichTextRenderer.imageResolver.apply(img.texture()),
+                                -img.w() / 2, -img.h() / 2, img.w(), img.h());
                         g.pose().popPose();
                     }
+                    g.disableScissor();
                     regions.add(new RichSpan.Region(curX, curY[0], curX + boundsW, curY[0] + boundsH, img));
                 }
                 curY[0] += boundsH + 2;
