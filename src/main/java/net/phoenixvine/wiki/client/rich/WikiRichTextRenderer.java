@@ -19,7 +19,19 @@ public final class WikiRichTextRenderer {
 
     public static UnaryOperator<ResourceLocation> imageResolver = UnaryOperator.identity();
 
+    @FunctionalInterface
+    public interface ImageBlitter {
+
+        void blit(GuiGraphics g, ResourceLocation texture, int x, int y, int w, int h);
+    }
+
+    public static ImageBlitter imageBlitter = (g, tex, x, y, w, h) -> g.blit(tex, x, y, 0, 0, w, h, w, h);
+
     private WikiRichTextRenderer() {}
+
+    public static void registerImageBlitter(ImageBlitter blitter) {
+        imageBlitter = blitter;
+    }
 
     public static void registerImageResolver(UnaryOperator<ResourceLocation> resolver) {
         UnaryOperator<ResourceLocation> previous = imageResolver;

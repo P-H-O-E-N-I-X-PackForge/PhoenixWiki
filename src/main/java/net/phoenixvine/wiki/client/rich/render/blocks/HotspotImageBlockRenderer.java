@@ -16,8 +16,11 @@ public final class HotspotImageBlockRenderer implements BlockRenderer<RichBlock.
     @Override
     public int render(RenderContext ctx, RichBlock.HotspotImage block, int x, int y, int maxW) {
         if (y + block.height() >= ctx.clipTop && y <= ctx.clipBot) {
-            ctx.g.blit(WikiRichTextRenderer.imageResolver.apply(block.image()), x, y, 0, 0,
-                    block.width(), block.height(), block.width(), block.height());
+            ctx.g.enableScissor(x, Math.max(y, ctx.clipTop), x + block.width(),
+                    Math.min(y + block.height(), ctx.clipBot));
+            WikiRichTextRenderer.imageBlitter.blit(ctx.g, WikiRichTextRenderer.imageResolver.apply(block.image()), x,
+                    y, block.width(), block.height());
+            ctx.g.disableScissor();
             for (RichBlock.Hotspot spot : block.hotspots()) {
                 int hx = x + spot.x();
                 int hy = y + spot.y();
