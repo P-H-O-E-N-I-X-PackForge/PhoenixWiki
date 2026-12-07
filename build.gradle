@@ -42,6 +42,13 @@ repositories {
         url = "https://repo.sleeping.town/"
     }
     maven {
+        name = "Curios"
+        url = "https://maven.theillusivec4.top/"
+        content {
+            includeGroup "top.theillusivec4.curios"
+        }
+    }
+    maven {
         name = "CurseMaven"
         url = "https://cursemaven.com"
         content {
@@ -85,7 +92,17 @@ neoForge {
 
 sourceSets.main.resources.srcDir 'src/generated/resources'
 
+// loaded by the dev runs only, never part of the published dependencies
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+
 dependencies {
+    // test mods: Guilds adds a suite HUD button, Curios an outside screen to try the screen blacklist on
+    localRuntime("net.phoenixvine.guilds:phoenix-guilds-neoforge:${phoenix_guilds_version}") { transitive = false }
+    localRuntime("top.theillusivec4.curios:curios-neoforge:9.5.1+1.21.1") { transitive = false }
+
     compileOnly("org.jetbrains:annotations:26.0.1")
     compileOnly("curse.maven:emi-580555:8081408")
     compileOnly("com.gregtechceu.gtceu:gtceu-${minecraft_version}:${gtm_version}") { transitive = false }

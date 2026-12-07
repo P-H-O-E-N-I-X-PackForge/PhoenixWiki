@@ -297,6 +297,7 @@ public final class SuiteHudBar {
     private static final String EMI_RECIPE_SCREEN = "dev.emi.emi.screen.RecipeScreen";
 
     public static boolean screenWantsBar(Screen screen) {
+        if (SuiteScreenBlacklist.matches(screen)) return true;
         if (screen instanceof Aware) return false;
         if (screen.getClass().getName().equals(EMI_RECIPE_SCREEN)) return false;
         if (!(screen instanceof AbstractContainerScreen<?> containerScreen)) return true;
